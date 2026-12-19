@@ -19,6 +19,10 @@ EDITAR
 <title>SYSTEM32 – Sensibilidades para Free Fire</title>
 <meta name="claude:search" content="Catálogo em português com sensibilidades de Free Fire para mais de 250 celulares Android e iPhone, de 21 marcas. Mostra perfis baixa, média e alta, mira, olhadinha, botão de atirar e ajustes do sistema. Tem uma assistente de chat que recomenda a sensi. Visual roxo neon com glitch, binário e neve.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06030c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120a22'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23a33bff'%3E32%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
@@ -193,6 +197,39 @@ body::after{opacity:.45}
 .cr2 b.hi{color:var(--gr)}
 .presets{display:flex;gap:6px;margin:6px 0}
 .presets button{background:none;border:1px solid var(--line);color:var(--accent2);border-radius:4px;padding:3px 9px;font-size:12px}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+button,a,input{touch-action:manipulation}
+dialog{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body:has(dialog[open]){overflow:hidden}
+.btn{min-height:44px}.chip{min-height:40px}.tabs button{min-height:44px}.nav a,.nav button{min-height:40px;display:inline-flex;align-items:center}
+.row{flex-wrap:wrap}.row .btn{flex:1 1 140px}.row .btn.ghost{flex:0 0 auto}.row #copy{flex:1 1 100%}
+.dh{position:sticky;top:-20px;z-index:3;background:var(--panel);padding:6px 0}
+#steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+#steps li{padding-left:2px}
+#steps b{color:var(--accent2)}
+.chips{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.chip{scroll-snap-align:start}
+@media (max-width:640px){
+  #sb{display:none}
+  footer{padding-bottom:96px}
+  main,header,footer{padding-left:12px;padding-right:12px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card .btn{min-height:46px}
+  .fav{top:30px;padding:10px;right:2px}.cmpb{right:44px;top:34px;min-height:34px;min-width:34px}
+  dialog{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:16px 16px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+  .dh{top:-14px}
+  .vals{grid-template-columns:1fr}
+  .vals div{padding:10px 12px}
+  .cr{padding:11px 0}
+  .fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  #cbar{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  #chat{right:0;left:0;bottom:0;width:100%;height:min(88dvh,680px);border-radius:16px 16px 0 0}
+  .stage .ph{width:120px}
+  .stats{gap:8px}.stats b{font-size:18px}
+  .adj input[type=range]{height:32px}
+}
+@media (min-width:641px) and (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -245,7 +282,7 @@ body::after{opacity:.45}
   <div class="vals" id="vals"></div><pre id="code" hidden></pre>
   <div class="sec"><h4>Ficha do aparelho</h4><div id="spec"></div></div>
   <div class="sec"><h4>O que define essa sensi</h4><ul id="fac"></ul></div>
-  <div class="sec cfg"><h4 id="ct">Configurações do celular</h4><div id="cfg"></div><button class="btn" id="copyAll" style="margin-top:10px">Copiar todas as configurações</button></div><div class="sec"><h4>Dicas</h4><ul id="sys"></ul></div>
+  <div class="sec cfg"><h4 id="ct">Configurações do celular</h4><div id="cfg"></div><button class="btn" id="copyAll" style="margin-top:10px">Copiar todas as configurações</button></div><div class="sec"><h4>Passo a passo completo</h4><ol id="steps"></ol><p style="margin:8px 0 0;font-size:11px">Os caminhos dos menus podem mudar um pouco conforme a versão do sistema do seu aparelho.</p></div><div class="sec"><h4>Dicas</h4><ul id="sys"></ul></div>
   <div class="row"><button class="btn" id="copy">Copiar configuração</button><button class="btn ghost" id="dfav" aria-pressed="false" aria-label="Favoritar"><svg class="ico"><use href="#heart"/></svg></button><button class="btn ghost" id="dask">Perguntar</button><button class="btn ghost" id="dcode" aria-pressed="false" aria-label="Ver como código">{ }</button></div>
 </dialog>
 
@@ -328,12 +365,45 @@ function sysCfg(p,pf){pf=norm(p,pf);var i=pi(pf),h=function(k){return hs(p,k+pf)
       case"Escala de animação":v=["1x","0,5x","0,5x","Desativada"][i==0?h("e")%2:i==1?1:(p.t>=4&&h("e")%2?3:1)];break;
       case"Limite de processos em segundo plano":v=p.ram<=4?["Padrão","No máx. 3","No máx. 2"][i]:p.ram>=12?["Padrão","Padrão","No máx. 4"][i]:["Padrão","No máx. 4","No máx. 3"][i];break}
     return[r[0],r[1],v]})}
-function sysCfg0(p,pf){pf=norm(p,pf);var i=pi(pf);
+function sysCfg00(p,pf){pf=norm(p,pf);var i=pi(pf);
   if(p.os=="iOS"){var t3=/^iPhone (6s|7|7 Plus|8|8 Plus|X|XS|XS Max)$/.test(p.n);
     var ix=({Refinado:0,Individual:1,Capa:2,Rush:3})[pf],ad=Math.max(-6,Math.min(8,Math.round((460-dpi(p))/25)))+(p.hz>=120?-2:0);
     var R=[52,62,68,76][ix]+ad,T=[50,60,66,74][ix]+ad,C=[70,82,90,100][ix]+ad;
     return[t3?["Sensibilidade do 3D Touch","Acessibilidade › Toque › 3D e Haptic Touch",["1 · Leve","2 · Média","2 · Média","3 · Firme"][ix]]:["Duração do Haptic Touch","Acessibilidade › Toque › 3D e Haptic Touch",["Padrão","Rápida","Rápida","Rápida"][ix]],["Velocidade do rastreamento","Acessibilidade › Toque › AssistiveTouch",Math.min(95,R)+"%"],["Tolerância do movimento","Acessibilidade › Toque › AssistiveTouch",Math.min(95,T)+"%"],["Ciclos","Acessibilidade › Toque › AssistiveTouch",[3,4,5,6][ix]],["Duração ao pressionar","Acessibilidade › Toque › AssistiveTouch",["0,35 s","0,28 s","0,22 s","0,15 s"][ix]],["Velocidade do cursor móvel","Acessibilidade › Toque › AssistiveTouch",Math.min(100,C)+"%"]]}
   return[["Velocidade do ponteiro","Sistema › Idiomas e entrada",[60,75,90][i]+"%"],["Atraso de toque e retenção","Acessibilidade",["Médio","Curto","Curto"][i]],["Escala de animação","Opções do desenvolvedor",["1x","0,5x","0,5x"][i]],["Taxa de atualização","Tela",p.hz>=90?"Máxima ("+p.hz+" Hz)":"60 Hz"],["Limite de processos em segundo plano","Opções do desenvolvedor",["Padrão","No máx. 4","No máx. 2"][i]],["Modo jogo","Bateria e desempenho","Desempenho"],["DPI do sistema (referência)","Opções do desenvolvedor › Tamanho mínimo","Padrão (~"+snapD(dpi(p))+" dpi), não altere"]]}
+function gfx(p){var t=p.t,hz=p.hz;return[t<=1?"Suave":t==2?"Padrão":t==3?"Padrão ou Avançado":"Avançado",t<=1?"Padrão":t==2?"Alto":(hz>=120&&t>=4)?"Máximo":"Ultra"]}
+function sysCfg0(p,pf){pf=norm(p,pf);var b=sysCfg00(p,pf),g=gfx(p),v=vals(p,pf)[0][1],x=[["Gráficos no Free Fire","Free Fire › Configurações › Gráficos",g[0]],["Taxa de quadros no Free Fire","Free Fire › Configurações › Gráficos",g[1]]];
+  if(p.os=="iOS"){b=[["Sensibilidade (escala 0 a 120)","Ajustes do iPhone",Math.round(v*0.6)]].concat(b);x.push(["Modo de pouca energia","Ajustes › Bateria","Desligado"]);if(p.hz>=120)x.push(["Limitar taxa de quadros","Ajustes › Acessibilidade › Movimento","Desligado"])}
+  else{x.push(["Otimização de bateria do Free Fire","Configurações › Apps › Free Fire › Bateria","Sem restrições"]);x.push(["Sensibilidade ao toque","Configurações › Tela (se houver)","Ativada"]);x.push(["Não perturbe","Configurações › Notificações","Ativado durante a partida"])}
+  return b.concat(x)}
+function devPath(p){var b=p.b;
+  if(b=="Samsung")return"Configurações › Sobre o telefone › Informações do software › toque 7 vezes em Número da versão";
+  if(/Xiaomi|Redmi|POCO/.test(b))return"Configurações › Sobre o telefone › toque 7 vezes em Versão do MIUI (ou do HyperOS)";
+  if(/Realme|OPPO|OnePlus/.test(b))return"Configurações › Sobre o dispositivo › Versão › toque 7 vezes em Número da versão";
+  if(/Vivo|iQOO/.test(b))return"Configurações › Sobre o telefone › Versão do software › toque 7 vezes em Número da versão";
+  if(/Huawei|Honor/.test(b))return"Configurações › Sobre o telefone › toque 7 vezes em Número da compilação";
+  return"Configurações › Sobre o telefone › toque 7 vezes em Número da versão"}
+function ptrPath(p){return p.b=="Samsung"?"Configurações › Gerenciamento geral › Mouse e touchpad (ou Idioma e entrada) › Velocidade do ponteiro":"Configurações › Sistema (ou Configurações adicionais) › Idiomas e entrada › Velocidade do ponteiro"}
+function stepsFill(){var u=$("steps");if(!u||!cur)return;u.innerHTML="";var p=cur,pf=norm(p,prof),V=vals(p,pf),C={},L=[];sysCfg(p,pf).forEach(function(r){C[r[0]]=r[2]});
+  var vs=V.map(function(v){return v[0]+" "+v[1]}).join(" · ");
+  if(p.os=="iOS"){
+    L.push("Abra <b>Ajustes › Acessibilidade › Toque › AssistiveTouch</b> e ative. Isso libera os ajustes de velocidade.");
+    L.push("Em AssistiveTouch ajuste: velocidade do rastreamento <b>"+C["Velocidade do rastreamento"]+"</b>, tolerância do movimento <b>"+C["Tolerância do movimento"]+"</b>, ciclos <b>"+C["Ciclos"]+"</b>, duração ao pressionar <b>"+C["Duração ao pressionar"]+"</b> e velocidade do cursor móvel <b>"+C["Velocidade do cursor móvel"]+"</b>.");
+    L.push("Em <b>Acessibilidade › Toque › 3D e Haptic Touch</b> use: <b>"+(C["Sensibilidade do 3D Touch"]||C["Duração do Haptic Touch"])+"</b>.");
+    L.push("Na escala de 0 a 120 dos Ajustes do iPhone, use <b>"+C["Sensibilidade (escala 0 a 120)"]+"</b> (equivale ao Geral "+V[0][1]+" do jogo, que vai de 0 a 200).");
+    L.push("Desligue o <b>Modo de pouca energia</b> em Ajustes › Bateria"+(p.hz>=120?" e deixe <b>Limitar taxa de quadros</b> desligado em Acessibilidade › Movimento":"")+".");
+    L.push("Feche os apps em segundo plano e reinicie o iPhone antes de jogar.")}
+  else{
+    L.push("Ative as Opções do desenvolvedor: <b>"+devPath(p)+"</b>.");
+    L.push("Abra <b>"+ptrPath(p)+"</b> e deixe em <b>"+C["Velocidade do ponteiro"]+"</b>.");
+    L.push("Em <b>Opções do desenvolvedor</b>, ponha as três escalas de animação (janela, transição e duração) em <b>"+C["Escala de animação"]+"</b>.");
+    L.push("Em Tela, escolha taxa de atualização <b>"+C["Taxa de atualização"]+"</b>. Se houver Sensibilidade ao toque, deixe <b>ativada</b>.");
+    L.push("Em Bateria, ative o <b>Modo jogo/Desempenho</b> e deixe o Free Fire <b>sem restrições</b>. Limite de processos em segundo plano: <b>"+C["Limite de processos em segundo plano"]+"</b>.");
+    L.push("Confira (sem mudar) o DPI do sistema em Opções do desenvolvedor › Tamanho mínimo: <b>"+C["DPI do sistema (referência)"]+"</b>. Mexer nisso desconfigura a interface.")}
+  L.push("Abra o Free Fire › engrenagem › <b>Sensibilidade</b> e digite: <b>"+vs+"</b>.");
+  L.push("Em Gráficos use <b>"+C["Gráficos no Free Fire"]+"</b> com taxa de quadros <b>"+C["Taxa de quadros no Free Fire"]+"</b>.");
+  L.push("Entre na Ilha de Treinamento, teste o perfil <b>"+pf+"</b> e ajuste de 2 a 5 pontos: mira tremendo, diminua; mira lenta, aumente.");
+  L.forEach(function(t){var li=document.createElement("li");li.innerHTML=t;u.appendChild(li)})}
 var $=function(i){return document.getElementById(i)};
 var PAGE=36,lim=36,KEY="s32-favs",favs=[],brand="Todas",osf=/iPhone|iPad/.test(navigator.userAgent)?"iOS":/Android/.test(navigator.userAgent)?"Android":"Todos",onlyFav=false,cur=null,prof="Média",sortM="Padrão",adj=0;
 try{favs=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){favs=[]}
@@ -363,7 +433,7 @@ function openP(p){cur=p;prof=defP(p);adj=0;$("adj").value=0;$("adjV").textConten
   $("spec").textContent=p.os+" · "+TIER[p.t]+" · "+p.ram+" GB de RAM · "+p.hz+" Hz · ~"+dpi(p)+" ppi · toque ~"+tch(p)+" Hz · "+resol(p);
   $("dfav").setAttribute("aria-pressed",favs.indexOf(key(p))>=0);tabs();show();$("dlg").showModal()}
 function tabs(){var e=$("tabs");e.innerHTML="";Object.keys(PF(cur)).forEach(function(k){var b=document.createElement("button");b.textContent=k;b.setAttribute("role","tab");b.setAttribute("aria-selected",k==prof);b.onclick=function(){prof=k;tabs();show()};e.appendChild(b)})}
-function show(){drawCode();facs();var v=$("vals");v.innerHTML="";vals(cur,prof).forEach(function(x){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=x[0];b.textContent=x[1];d.appendChild(a);d.appendChild(b);v.appendChild(d)});
+function show(){drawCode();facs();stepsFill();var v=$("vals");v.innerHTML="";vals(cur,prof).forEach(function(x){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=x[0];b.textContent=x[1];d.appendChild(a);d.appendChild(b);v.appendChild(d)});
   var cg=$("cfg");cg.innerHTML="";$("ct").textContent="Configurações do "+(cur.os=="iOS"?"iOS":"Android");sysCfg(cur,prof).forEach(function(r){var d=document.createElement("div");d.className="cr";var l=document.createElement("div"),a=document.createElement("span"),s=document.createElement("small"),b=document.createElement("b");a.textContent=r[0];s.textContent=r[1];b.textContent=r[2];l.appendChild(a);l.appendChild(s);d.appendChild(l);d.appendChild(b);cg.appendChild(d)});var u=$("sys");u.innerHTML="";sysTips(cur,prof).forEach(function(t){var li=document.createElement("li");li.textContent=t;u.appendChild(li)})}
 $("copy").onclick=function(){var t=cur.n+" ("+prof+")\n"+vals(cur,prof).map(function(v){return v[0]+": "+v[1]}).join("\n");
   var ok=function(){$("copy").textContent="Copiado";setTimeout(function(){$("copy").textContent="Copiar configuração"},1500)},no=function(){$("copy").textContent="Não foi possível copiar"};
