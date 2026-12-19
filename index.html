@@ -323,11 +323,6 @@ function hs(p,k){var s=p.n+k,h=7;for(var j=0;j<s.length;j++)h=(h*31+s.charCodeAt
 function sysCfg(p,pf){pf=norm(p,pf);var i=pi(pf),h=function(k){return hs(p,k+pf)};
   return sysCfg0(p,pf).map(function(r){var v=r[2];
     switch(r[0]){
-      case"Sensibilidade do rastreamento":v=Math.min(95,50+p.t*2+i*10+h("t")%8)+"%";break;
-      case"Tolerância do movimento":v=Math.min(95,48+p.t*2+i*10+h("m")%9)+"%";break;
-      case"Ciclos":v=3+i+h("c")%3;break;
-      case"Duração ao pressionar":v=["0,35 s","0,30 s","0,25 s","0,20 s","0,15 s"][Math.max(0,Math.min(4,1+i+h("d")%3-1))];break;
-      case"Cursor móvel":v=Math.min(100,[80,90,100][i]+(h("v")%5-2)*2);break;
       case"Velocidade do ponteiro":v=([55,70,85][i]+h("p")%4*3)+"%";break;
       case"Atraso de toque e retenção":v=["Longo","Médio","Curto"][Math.min(2,i+h("a")%2)];break;
       case"Escala de animação":v=["1x","0,5x","0,5x","Desativada"][i==0?h("e")%2:i==1?1:(p.t>=4&&h("e")%2?3:1)];break;
@@ -335,7 +330,9 @@ function sysCfg(p,pf){pf=norm(p,pf);var i=pi(pf),h=function(k){return hs(p,k+pf)
     return[r[0],r[1],v]})}
 function sysCfg0(p,pf){pf=norm(p,pf);var i=pi(pf);
   if(p.os=="iOS"){var t3=/^iPhone (6s|7|7 Plus|8|8 Plus|X|XS|XS Max)$/.test(p.n);
-    return[t3?["Sensibilidade do 3D Touch","Acessibilidade",["1 · Leve","2 · Média","3 · Firme"][i]]:["Duração do Haptic Touch","Acessibilidade",["Padrão","Rápido","Rápido"][i]],["Sensibilidade do rastreamento","Privacidade e Segurança",[55,65,75][i]+"%"],["Tolerância do movimento","Acessibilidade",[54,64,74][i]+"%"],["Ciclos","Acessibilidade",[4,5,6][i]],["Duração ao pressionar","Acessibilidade",["0,30 s","0,25 s","0,20 s"][i]],["Cursor móvel","Acessibilidade",[80,90,100][i]]]}
+    var ix=({Refinado:0,Individual:1,Capa:2,Rush:3})[pf],ad=Math.max(-6,Math.min(8,Math.round((460-dpi(p))/25)))+(p.hz>=120?-2:0);
+    var R=[52,62,68,76][ix]+ad,T=[50,60,66,74][ix]+ad,C=[70,82,90,100][ix]+ad;
+    return[t3?["Sensibilidade do 3D Touch","Acessibilidade › Toque › 3D e Haptic Touch",["1 · Leve","2 · Média","2 · Média","3 · Firme"][ix]]:["Duração do Haptic Touch","Acessibilidade › Toque › 3D e Haptic Touch",["Padrão","Rápida","Rápida","Rápida"][ix]],["Velocidade do rastreamento","Acessibilidade › Toque › AssistiveTouch",Math.min(95,R)+"%"],["Tolerância do movimento","Acessibilidade › Toque › AssistiveTouch",Math.min(95,T)+"%"],["Ciclos","Acessibilidade › Toque › AssistiveTouch",[3,4,5,6][ix]],["Duração ao pressionar","Acessibilidade › Toque › AssistiveTouch",["0,35 s","0,28 s","0,22 s","0,15 s"][ix]],["Velocidade do cursor móvel","Acessibilidade › Toque › AssistiveTouch",Math.min(100,C)+"%"]]}
   return[["Velocidade do ponteiro","Sistema › Idiomas e entrada",[60,75,90][i]+"%"],["Atraso de toque e retenção","Acessibilidade",["Médio","Curto","Curto"][i]],["Escala de animação","Opções do desenvolvedor",["1x","0,5x","0,5x"][i]],["Taxa de atualização","Tela",p.hz>=90?"Máxima ("+p.hz+" Hz)":"60 Hz"],["Limite de processos em segundo plano","Opções do desenvolvedor",["Padrão","No máx. 4","No máx. 2"][i]],["Modo jogo","Bateria e desempenho","Desempenho"],["DPI do sistema (referência)","Opções do desenvolvedor › Tamanho mínimo","Padrão (~"+snapD(dpi(p))+" dpi), não altere"]]}
 var $=function(i){return document.getElementById(i)};
 var PAGE=36,lim=36,KEY="s32-favs",favs=[],brand="Todas",osf=/iPhone|iPad/.test(navigator.userAgent)?"iOS":/Android/.test(navigator.userAgent)?"Android":"Todos",onlyFav=false,cur=null,prof="Média",sortM="Padrão",adj=0;
