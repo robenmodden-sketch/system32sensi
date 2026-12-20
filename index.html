@@ -110,7 +110,7 @@ dialog::backdrop{background:#000c}
 .cr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #ffffff2a}
 .cr span{display:block;color:#fff;font-size:12px}
 .cr small{color:var(--accent2);font-size:11px}
-.cr b{font-family:Orbitron,sans-serif;color:#fff;text-align:right;font-size:14px;white-space:nowrap}
+.cr b{font-family:Orbitron,sans-serif;color:#fff;text-align:right;font-size:13px;white-space:normal;max-width:50%}
 .row{display:flex;gap:8px;margin-top:14px}
 .fab{position:fixed;right:14px;bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:11px 16px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 67%,transparent)}
 #chat{position:fixed;right:12px;bottom:calc(36px + env(safe-area-inset-bottom,0px));z-index:6;width:min(410px,calc(100vw - 24px));height:min(560px,calc(100% - 100px));background:var(--panel);border:1px solid var(--accent);border-radius:10px;display:none;flex-direction:column;box-shadow:0 0 40px color-mix(in srgb,var(--accent) 40%,transparent);overflow:hidden}
@@ -145,7 +145,7 @@ body::after{opacity:.45}
 .adj{margin:12px 0 4px;font-size:12px;color:var(--muted)}
 .adj label{display:flex;justify-content:space-between;color:var(--text);margin-bottom:4px}
 .adj input{width:100%;accent-color:var(--accent)}
-@media (max-width:520px){.logo{font-size:15px;letter-spacing:1px}.nav #openChat{display:none}.nav a,.nav button{padding:6px 8px;font-size:12px}.fab{padding:0;width:52px;height:52px;justify-content:center;border-radius:50%}.fab .ft{display:none}.fab .ico{width:24px;height:24px}.wbody{padding:16px 14px 14px}.hero{padding-top:14px}}
+@media (max-width:520px){.logo{font-size:15px;letter-spacing:1px}.nav a,.nav button{padding:6px 8px;font-size:12px}.fab{padding:0;width:52px;height:52px;justify-content:center;border-radius:50%}.fab .ft{display:none}.fab .ico{width:24px;height:24px}.wbody{padding:16px 14px 14px}.hero{padding-top:14px}}
 
 .card{display:grid;grid-template-columns:86px 1fr;align-content:start}
 .card::before{grid-column:1/-1}
@@ -230,6 +230,46 @@ body:has(dialog[open]){overflow:hidden}
   .adj input[type=range]{height:32px}
 }
 @media (min-width:641px) and (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+.top{flex-wrap:wrap}
+.nav [aria-selected="true"]{color:#fff;border-bottom-color:var(--accent)}
+.lead{color:var(--muted);margin:0 0 12px}
+.tq{display:flex;gap:8px;margin:0 0 14px}
+.tq input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:6px;font:inherit;font-size:16px}
+.tq .btn{width:auto;padding:10px 18px}
+.stp{list-style:none;counter-reset:s;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:12px}
+.stp>li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 14px 14px 52px;position:relative}
+.stp>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-family:Orbitron,sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center}
+.stp h3{font-family:Orbitron,sans-serif;font-size:15px;margin:2px 0 6px}
+.stp p{margin:0 0 8px;color:var(--muted)}.stp p b,.stp li b{color:var(--text)}
+.tbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+.tbl div{background:var(--panel2);border-left:3px solid var(--accent);padding:8px 10px;font-size:13px}
+.tbl>div:first-child{grid-column:1/-1;background:none;border:0;padding:2px 0;color:var(--accent2)}
+.tbl2{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:6px 0 10px;font-size:13px}
+.tbl2 b{color:var(--accent2)}.tbl2 span{color:var(--muted)}
+.stp details,.pane details,section[data-pane] details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:0}
+section[data-pane] details summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:44px;list-style:none}
+section[data-pane] details summary::-webkit-details-marker{display:none}
+section[data-pane] details summary::before{content:"+ ";color:var(--gr)}
+section[data-pane] details[open] summary::before{content:"- "}
+section[data-pane] details p,section[data-pane] details ul{margin:0;padding:0 14px 14px 14px;color:var(--muted)}
+section[data-pane] details ul{padding-left:32px}
+.chk{list-style:none;padding:0;margin:0}.chk label{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:40px}.chk input{width:20px;height:20px;accent-color:var(--accent)}
+.src a{color:var(--cy)}
+section[data-pane] .sec{margin-top:12px}
+section[data-pane] .sec ul{line-height:1.7}
+@media (max-width:640px){.nav{width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.nav a,.nav button{flex:none}.nav #openChat{display:inline-flex}.tbl2{grid-template-columns:1fr}.stp>li{padding:12px 12px 12px 46px}}
+
+.cg{font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);margin:14px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.cg:first-child{margin-top:4px}
+.sim .sn{font-size:12px;color:var(--muted);margin:4px 0 8px}
+.sim canvas{display:block;width:100%;aspect-ratio:16/9;background:#0b0618;border:1px solid var(--line);border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.sim canvas:active{cursor:grabbing}.sim canvas:focus-visible{border-color:var(--accent)}
+.sim .sc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sim .sc button{min-height:40px;padding:6px 12px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
+.sim .sc button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:640px){#cfg .cr{flex-direction:column;align-items:flex-start;gap:4px}#cfg .cr>b{text-align:left;color:var(--accent2);max-width:100%;font-size:13px}}
+.siminfo{font-size:13px;color:var(--muted);margin:8px 0}.siminfo b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -237,12 +277,12 @@ body:has(dialog[open]){overflow:hidden}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></symbol><symbol id="chatI" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 20l1-4.500A8 8 0 1 1 21 12z"/></symbol></svg>
 <header class="top">
   <div class="logo">SYSTEM<b>32</b></div>
-  <div class="nav"><a href="#catalogo">Catálogo</a><a href="https://discord.gg/bEpr5cnqs" target="_blank" rel="noopener">Discord</a><button id="openChat">Assistente</button></div>
+  <nav class="nav" id="tabbar" role="tablist" aria-label="Seções"><button role="tab" data-tab="catalogo" aria-selected="true">Catálogo</button><button role="tab" data-tab="tutorial" aria-selected="false">Tutorial</button><button role="tab" data-tab="guia" aria-selected="false">Guia</button><button role="tab" data-tab="faq" aria-selected="false">Dúvidas</button><a href="https://discord.gg/bEpr5cnqs" target="_blank" rel="noopener">Discord</a><button id="openChat">Assistente</button></nav>
 </header>
 <main>
-  <section class="hero"><div class="win"><div class="wbar"><i></i><i></i><i></i><span>system32 · zsh · 80x24</span><span class="sw" id="sw" role="group" aria-label="Cor do tema"></span></div><div class="wbody"><h1 class="glitch" data-t="SYSTEM32">SYSTEM32</h1><pre id="term" aria-label="Inicialização do sistema"></pre><div class="show" id="show"></div><div class="stats"><div><b id="sP">0</b>aparelhos</div><div><b id="sB">0</b>marcas</div><div><b>7</b>perfis</div></div></div></div></section>
+  <section class="hero" data-pane="catalogo"><div class="win"><div class="wbar"><i></i><i></i><i></i><span>system32 · zsh · 80x24</span><span class="sw" id="sw" role="group" aria-label="Cor do tema"></span></div><div class="wbody"><h1 class="glitch" data-t="SYSTEM32">SYSTEM32</h1><pre id="term" aria-label="Inicialização do sistema"></pre><div class="show" id="show"></div><div class="stats"><div><b id="sP">0</b>aparelhos</div><div><b id="sB">0</b>marcas</div><div><b>7</b>perfis</div></div></div></div></section>
 
-  <section id="catalogo" aria-label="Catálogo de sensibilidades">
+  <section data-pane="catalogo" aria-label="Catálogo de sensibilidades">
     <h2 class="sh">// catalogo.js</h2>
     <div class="bar"><span class="ps">$ buscar</span>
       <input id="q" type="search" placeholder="Buscar marca ou modelo" aria-label="Buscar marca ou modelo" autocomplete="off">
@@ -255,12 +295,110 @@ body:has(dialog[open]){overflow:hidden}
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="how">
-    <h2 class="sh">// como aplicar</h2>
-    <ol><li>Busque o seu modelo e toque em Ver sensi.</li><li>Escolha o perfil: baixa para controle, média para equilíbrio, alta para resposta rápida.</li><li>Copie a configuração, abra o Free Fire em Configurações › Sensibilidade e digite os valores.</li><li>Teste no treino e ajuste de 2 a 5 pontos até ficar confortável.</li></ol>
+  <section data-pane="tutorial" hidden aria-label="Tutorial">
+    <h2 class="sh">// tutorial.md</h2>
+    <p class="lead">Em 5 passos você sai do catálogo com a sensi digitada no Free Fire. Leva uns 5 minutos.</p>
+    <div class="tq"><input id="tq" type="search" placeholder="Já sabe o modelo? Ex: Galaxy A15" aria-label="Buscar aparelho" autocomplete="off"><button class="btn" id="tqGo">Buscar</button></div>
+    <ol class="stp">
+      <li><h3>Ache o seu aparelho</h3><p>Vá em <b>Catálogo</b> e busque a marca ou o modelo. Use os filtros de marca e sistema se preferir. Se o modelo não estiver na lista, pergunte ao <b>Assistente</b>: ele estima por aparelhos parecidos.</p><button class="btn ghost" data-go="catalogo">Abrir o catálogo</button></li>
+      <li><h3>Escolha o perfil</h3><p>Toque em <b>Ver sensi</b> e escolha o perfil conforme o seu jeito de jogar.</p>
+        <div class="tbl"><div><b>Android</b></div><div><b>Baixa</b>: controle e precisão</div><div><b>Média</b>: equilíbrio (comece por aqui)</div><div><b>Alta</b>: resposta rápida de perto</div></div>
+        <div class="tbl"><div><b>iPhone</b></div><div><b>Refinado</b>: precisão e longa distância</div><div><b>Individual</b>: valores só do seu modelo</div><div><b>Rush</b>: briga de perto</div><div><b>Capa</b>: puxar capa</div></div></li>
+      <li><h3>Ajuste o celular</h3><p>Na ficha do aparelho, siga o <b>Passo a passo completo</b>. Ele já vem com os números do seu modelo.</p>
+        <details><summary>Android: o essencial</summary><ul><li>Ative as Opções do desenvolvedor (toque 7 vezes em Número da versão).</li><li>Coloque as 3 escalas de animação em 0,5x.</li><li>Use a taxa de atualização máxima da tela.</li><li>Ative o painel de jogos da marca (Game Booster na Samsung, Game Turbo na Xiaomi, Redmi e POCO) em modo Desempenho.</li><li>Deixe o Free Fire sem restrição de bateria e ative o Não perturbe.</li><li>Mexer no DPI (Menor largura) é opcional e avançado.</li></ul></details>
+        <details><summary>iPhone: o essencial</summary><ul><li>Desligue o Modo de pouca energia.</li><li>Em iPhones com ProMotion, deixe Limitar taxa de quadros desligado.</li><li>Deixe as Adaptações de toque desativadas.</li><li>No iOS 18 ou mais, o Modo Jogo liga sozinho em tela cheia.</li><li>Ajuste o 3D Touch ou o Haptic Touch como na ficha.</li><li>Ative o Foco e feche os apps em segundo plano antes de jogar.</li></ul></details></li>
+      <li><h3>Digite no Free Fire</h3><p>Abra o jogo, toque na engrenagem, entre em <b>Sensibilidade</b> e digite os valores: Geral, Ponto vermelho, Mira 2x, Mira 4x, Mira AWM e Olhadinha. Depois ajuste o tamanho do botão de atirar.</p><p>Regra de ouro: <b>quanto mais zoom, menor a sensi</b>. Por isso os valores descem do Geral até a AWM.</p></li>
+      <li><h3>Teste e ajuste</h3><p>Na ficha do aparelho, use o <b>Simulador de arraste</b>: arraste o dedo e veja a mira girar com a sua sensi. Depois entre na Ilha de Treinamento. Use o <b>Ajuste fino</b> da ficha (Rush, Equilibrado, Precisão) e mude de 2 a 5 pontos por vez.</p>
+        <div class="tbl"><div><b>Mira tremendo ou passando do alvo</b>: diminua</div><div><b>Mira lenta ou presa</b>: aumente</div><div><b>Erra de longe</b>: diminua 4x e AWM</div><div><b>Erra de perto</b>: ajuste Geral e Ponto vermelho</div></div></li>
+    </ol>
+    <div class="sec"><h4>Checklist antes da partida</h4><ul class="chk"><li><label><input type="checkbox"> Modo jogo ligado e bateria acima de 30%</label></li><li><label><input type="checkbox"> Apps em segundo plano fechados</label></li><li><label><input type="checkbox"> Sensi digitada e testada no treino</label></li><li><label><input type="checkbox"> Tela limpa e sem capa de vidro atrapalhando o toque</label></li><li><label><input type="checkbox"> Wi-Fi 5 GHz ou 4G/5G estável</label></li></ul></div>
+  </section>
+
+  <section data-pane="guia" hidden aria-label="Guia de ajustes">
+    <h2 class="sh">// guia.md</h2>
+    <div class="sec"><h4>O que cada sensibilidade do Free Fire controla</h4>
+      <div class="tbl2"><b>Geral</b><span>Velocidade da câmera ao mover o personagem. É a base: as outras partem dela.</span>
+      <b>Ponto vermelho</b><span>Mira sem zoom. A mais usada de perto e média distância.</span>
+      <b>Mira 2x</b><span>Zoom de 2x. Fica um pouco abaixo do ponto vermelho.</span>
+      <b>Mira 4x</b><span>Zoom de 4x. Mais baixa que a 2x, porque o zoom exagera o movimento.</span>
+      <b>Mira AWM</b><span>Rifles de precisão. É a mais baixa de todas, para dar controle nos tiros longos.</span>
+      <b>Olhadinha</b><span>Câmera livre, para olhar em volta sem virar o personagem.</span>
+      <b>Botão de atirar</b><span>Tamanho do botão em %. Menor ajuda a puxar a mira sem cobrir o alvo.</span></div>
+      <p>Ordem esperada: <b>Geral ≥ Ponto vermelho ≥ 2x ≥ 4x ≥ AWM</b>. Ajuste primeiro o Geral e o Ponto vermelho, depois as miras, e a AWM por último.</p></div>
+    <div class="sec"><h4>O que define a sensi do seu aparelho</h4><ul>
+      <li><b>Densidade de pixels (ppi/DPI)</b>: tela mais densa faz o dedo percorrer mais pixels, então a sensi base fica menor.</li>
+      <li><b>Taxa de atualização (Hz)</b>: 90, 120 ou 144 Hz respondem mais fluido; a sensi desce alguns pontos.</li>
+      <li><b>Taxa de amostragem do toque</b>: quanto maior, mais rápido o aparelho percebe o dedo. Aparelhos gamer chegam a centenas de Hz.</li>
+      <li><b>RAM e faixa do aparelho</b>: aparelhos de entrada tendem a atrasar, e a sensi sobe um pouco para compensar.</li>
+      <li><b>Tamanho da tela</b>: em tablets a sensi sobe, porque o dedo viaja mais.</li></ul></div>
+    <div class="sec"><h4>Ajustes do Android</h4><ul>
+      <li><b>Modo de jogo (Android 12 ou mais)</b>: o jogo pode rodar em Padrão, Desempenho (menor atraso, gasta mais bateria) ou Bateria. Nos Pixel fica no Game Dashboard; nas outras marcas, no painel de jogos do fabricante.</li>
+      <li><b>Samsung, Game Booster</b>: em Otimização de jogos escolha Desempenho, Padrão ou Economia de bateria, e configure FPS e resolução por jogo. Notificações ficam em Modos e Rotinas › Jogo (One UI 7).</li>
+      <li><b>Xiaomi, Redmi e POCO, Game Turbo</b>: otimiza resposta ao toque, WLAN e temperatura; tem lista de memória, prevenção de toque acidental e, por jogo, sensibilidade ao toque, toque contínuo e supressão de borda.</li>
+      <li><b>Escala de animação (0,5x)</b>: deixa a interface mais rápida. Não aumenta o FPS do jogo.</li>
+      <li><b>Taxa de atualização</b>: use a máxima do aparelho para a resposta ficar mais fluida.</li>
+      <li><b>Atraso de toque e retenção</b>: em Curto, o toque longo é reconhecido mais cedo.</li>
+      <li><b>Sensibilidade ao toque</b>: onde existir, ajuda quando você usa película.</li>
+      <li><b>Limite de processos em segundo plano</b>: libera RAM em aparelhos mais simples.</li>
+      <li><b>Menor largura (DPI)</b>: muda o tamanho dos elementos da tela. É opcional e avançado; anote o valor original, mude aos poucos e refaça o teste da sensi.</li>
+      <li><b>Velocidade do ponteiro</b>: vale para mouse e touchpad. O efeito no toque da tela não é confirmado, por isso é opcional.</li>
+      <li><b>Mostrar toques</b>: ligue só para testar onde o dedo está; desligue depois.</li>
+      <li><b>Motorola, Foco no jogo</b>: Painel gamer com bloqueio de chamadas e notificações, desativação de gestos do sistema, brilho fixo e taxa de atualização; evita dados móveis quando há Wi-Fi.</li>
+      <li><b>Samsung, proteção de toque</b>: existe no Game Booster; veja o que ela faz no seu modelo.</li>
+      <li><b>Gestos do sistema</b>: se o gesto de voltar da borda atrapalha, use navegação por botões.</li>
+      <li><b>Forçar renderização GPU</b>: uma fonte diz que otimiza gráficos 2D; o efeito varia. Teste e desfaça se piorar.</li>
+      <li><b>Conexão</b>: Wi-Fi 5 GHz perto do roteador, e pause as atualizações automáticas durante a partida.</li></ul></div>
+    <div class="sec"><h4>Ajustes do iPhone</h4><ul>
+      <li><b>Perfis</b>: Refinado (precisão), Individual (valores só do modelo), Rush (perto) e Capa (puxar capa).</li>
+      <li><b>Modo Jogo (iOS 18 ou mais)</b>: liga sozinho com o jogo em tela cheia, dá prioridade de CPU e GPU ao jogo e reduz a atividade em segundo plano. Dá para desligar em Central de Controle › Game Overlay › Controles.</li>
+      <li><b>Adaptações de toque</b>: deixe desativado para jogar. Duração de retenção e Ignorar repetição mudam como o toque é reconhecido.</li>
+      <li><b>Modo de pouca energia</b>: desligue. Ele limita a tela a até 60 Hz.</li>
+      <li><b>Limitar taxa de quadros</b>: nos modelos com ProMotion (120 Hz), deixe desligado em Acessibilidade › Movimento.</li>
+      <li><b>3D Touch e Haptic Touch</b>: em Acessibilidade › Toque › 3D e Haptic Touch, a ficha mostra o nível sugerido.</li>
+      <li><b>AssistiveTouch</b>: velocidade, tolerância, ciclos e duração são ajustes de ponteiro e o efeito no toque da tela não é confirmado; trate como opcionais.</li>
+      <li><b>Foco / Não perturbe</b>: evita notificações no meio da partida.</li>
+      <li><b>Zoom da tela</b>: muda o tamanho dos elementos. Mexeu? Refaça o teste da sensi. O caminho é o que conheço do iOS e não confirmei em página da Apple.</li>
+      <li><b>Bloqueio automático</b>: em Nunca, a tela não apaga no meio da sessão.</li>
+      <li><b>Acesso Guiado</b>: deixa você circular áreas da tela para ignorarem o toque (Ajustes › Acessibilidade › Acesso Guiado; três cliques no botão lateral).</li>
+      <li><b>Atualização em 2º plano</b>: desligada, poupa bateria e dados.</li>
+      <li><b>Assistente de Wi-Fi</b>: desligado, o iPhone não troca para o 4G/5G no meio da partida. É uma sugestão minha.</li></ul></div>
+    <div class="sec"><h4>Fontes consultadas</h4><ul class="src">
+      <li><a href="https://www.esports.net/br/guias/sensibilidade-free-fire/" target="_blank" rel="noopener">Esports.net: guia de sensibilidade do Free Fire</a></li>
+      <li><a href="https://www.freefiremania.com.br/best-dpi-free-fire.html" target="_blank" rel="noopener">Free Fire Mania: DPI no Free Fire</a></li>
+      <li><a href="https://www.freefiremania.com.br/como-ajustar-sensibilidade-free-fire.html" target="_blank" rel="noopener">Free Fire Mania: como ajustar a sensibilidade</a></li>
+      <li><a href="https://tecnoblog.net/responde/como-acelerar-animacoes-do-android/" target="_blank" rel="noopener">Tecnoblog: animações do Android</a></li>
+      <li><a href="https://developer.android.com/studio/debug/dev-options?hl=pt" target="_blank" rel="noopener">Android Developers: opções do desenvolvedor</a></li>
+      <li><a href="https://support.apple.com/102222" target="_blank" rel="noopener">Apple: Adaptações de toque (Touch Accommodations)</a></li>
+      <li><a href="https://support.apple.com/105118" target="_blank" rel="noopener">Apple: Modo Jogo</a></li>
+      <li><a href="https://www.idownloadblog.com/2023/10/02/how-to-turn-off-promotion-iphone-ipad/" target="_blank" rel="noopener">iDownloadBlog: Limitar taxa de quadros e ProMotion</a></li>
+      <li><a href="https://developer.android.com/games/optimize/adpf/gamemode/gamemode-api" target="_blank" rel="noopener">Android Developers: Game Mode</a></li>
+      <li><a href="https://developer.android.com/games/gamedashboard/aboutdashboard?hl=en" target="_blank" rel="noopener">Android Developers: Game Dashboard</a></li>
+      <li><a href="https://www.samsung.com/africa_pt/support/apps-services/updates-to-game-booster-settings-and-features-on-the-samsung-galaxy-s25" target="_blank" rel="noopener">Samsung: Game Booster</a></li>
+      <li><a href="https://www.mi.com/uk/support/article/KA-03436/" target="_blank" rel="noopener">Xiaomi: Game Turbo</a></li>
+      <li><a href="https://support.apple.com/en-us/ht202612" target="_blank" rel="noopener">Apple: Acesso Guiado</a></li>
+      <li><a href="https://www.tomsguide.com/how-to/7-hidden-ios-features-that-massively-improve-iphone-gaming" target="_blank" rel="noopener">Tom's Guide: recursos do iOS para jogar</a></li>
+      <li><a href="https://help.motorola.com/hc/6100/15/global/pt-br/CGT2002244032.html" target="_blank" rel="noopener">Motorola: Foco no jogo</a></li>
+      <li><a href="https://www.freefiremania.com.br/dica/free-fire-como-resolver-lag-e-travamento-em-celulares-android.html" target="_blank" rel="noopener">Free Fire Mania: reduzir lag no Android</a></li>
+      <li><a href="https://eu.redmagic.gg/de/blogs/product-information/how-touch-sampling-and-screen-refresh-rates-shape-your-gaming-experience" target="_blank" rel="noopener">REDMAGIC: taxa de toque e taxa de atualização</a></li></ul>
+      <p>Os valores do site são sugestões calculadas a partir desses fatores, não números oficiais da Garena.</p></div>
+  </section>
+
+  <section data-pane="faq" hidden aria-label="Dúvidas frequentes">
+    <h2 class="sh">// duvidas.faq</h2>
+    <details><summary>O simulador é igual ao jogo?</summary><p>Não. É uma simulação aproximada: o Free Fire usa outro cálculo. Ele serve para comparar uma sensi com outra e ver como o zoom deixa a mira mais lenta.</p></details>
+    <details><summary>Os valores são exatos?</summary><p>Não. São um ponto de partida calculado pelo perfil do aparelho. Teste no treino e ajuste de 2 a 5 pontos.</p></details>
+    <details><summary>Preciso mudar o DPI do celular?</summary><p>Não. É opcional e avançado. Se mexer, anote o valor original, mude em passos pequenos e refaça o teste. Se algo ficar estranho, volte ao padrão.</p></details>
+    <details><summary>Isso é hack ou painel?</summary><p>Não. O site só mostra números para você digitar nas configurações normais do jogo e do aparelho.</p></details>
+    <details><summary>Mexer nisso pode banir a conta?</summary><p>O site não pede nenhum programa externo nem modificação do jogo. Não verifiquei regras da Garena sobre mudar DPI, então se tiver dúvida deixe o DPI no padrão.</p></details>
+    <details><summary>Meu modelo não está no catálogo</summary><p>Abra o Assistente e digite o modelo. Ele estima a sensi por aparelhos de desempenho parecido.</p></details>
+    <details><summary>Qual perfil devo usar?</summary><p>No Android, comece pela Média. No iPhone, comece pelo Individual. Suba para Alta ou Rush se a mira estiver lenta; desça para Baixa ou Refinado se estiver tremendo.</p></details>
+    <details><summary>A mira treme ou passa da cabeça</summary><p>Diminua de 2 a 5 pontos o Geral e o Ponto vermelho. Se só treme com zoom, diminua a 4x e a AWM.</p></details>
+    <details><summary>A mira está lenta</summary><p>Aumente de 2 a 5 pontos. Confira também se o modo Jogo está ligado e se o aparelho não está esquentando.</p></details>
+    <details><summary>O que é a escala de 0 a 120 do iPhone?</summary><p>É a conversão do Geral do jogo (0 a 200) para uma escala de 0 a 120. Não consegui confirmar qual controle dos Ajustes usa essa escala, então use como referência.</p></details>
+    <details><summary>O login não aparece mais</summary><p>O site lembra de você neste aparelho. Para entrar de novo, abra em aba anônima ou limpe os dados do site.</p></details>
   </section>
 </main>
-<footer>SYSTEM32 · Valores sugeridos pela faixa de desempenho de cada aparelho, ajuste ao seu estilo · Projeto de fãs, sem vínculo com a Garena. Fotos: Wikipédia e Wikimedia Commons (licenças livres).</footer>
+<footer>SYSTEM32 · Veja a aba Guia para as fontes · Valores sugeridos pela faixa de desempenho de cada aparelho, ajuste ao seu estilo · Projeto de fãs, sem vínculo com a Garena. Fotos: Wikipédia e Wikimedia Commons (licenças livres).</footer>
 
 <div id="cbar" hidden><span id="cbt"></span><button class="btn" id="cgo" disabled>Comparar</button><button class="btn ghost" id="cclr">Limpar</button></div>
 <div id="sb"><span>main*</span><span id="sbN">0 aparelhos</span><span>0 erros</span><span>UTF-8</span><span>PT-BR</span><span id="sbT"></span><span class="r">pressione / para buscar</span></div>
@@ -280,6 +418,15 @@ body:has(dialog[open]){overflow:hidden}
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="adj"><label for="adj"><span>Ajuste fino</span><b id="adjV">0</b></label><input type="range" id="adj" min="-10" max="10" step="1" value="0"><div class="presets"><button data-v="6">Rush</button><button data-v="0">Equilibrado</button><button data-v="-6">Precisão</button></div><div>Mira tremendo: diminua. Mira lenta: aumente.</div></div>
   <div class="vals" id="vals"></div><pre id="code" hidden></pre>
+  <div class="sec sim"><h4>Simulador de arraste</h4>
+    <p class="sn">Arraste o dedo (ou o mouse) sobre a cena. A mira fica parada no centro e o cenário gira conforme a sensi do perfil escolhido. Troque o tipo de mira para ver o efeito do zoom.</p>
+    <div class="sc" id="simSc" role="group" aria-label="Tipo de mira"></div>
+    <canvas id="simCv" role="img" tabindex="0" aria-label="Simulador de arraste. Arraste para girar a câmera; setas do teclado também funcionam."></canvas>
+    <div class="siminfo" id="simInfo"></div>
+    <div class="siminfo" id="simCmp"></div>
+    <div class="row"><button class="btn ghost" id="simReset">Centralizar</button></div>
+    <p class="sn">Simulação aproximada: o Free Fire usa outro cálculo. Serve para comparar uma sensi com outra e sentir o efeito do zoom, não para medir valores exatos.</p>
+  </div>
   <div class="sec"><h4>Ficha do aparelho</h4><div id="spec"></div></div>
   <div class="sec"><h4>O que define essa sensi</h4><ul id="fac"></ul></div>
   <div class="sec cfg"><h4 id="ct">Configurações do celular</h4><div id="cfg"></div><button class="btn" id="copyAll" style="margin-top:10px">Copiar todas as configurações</button></div><div class="sec"><h4>Passo a passo completo</h4><ol id="steps"></ol><p style="margin:8px 0 0;font-size:11px">Os caminhos dos menus podem mudar um pouco conforme a versão do sistema do seu aparelho.</p></div><div class="sec"><h4>Dicas</h4><ul id="sys"></ul></div>
@@ -339,7 +486,8 @@ function base(p){var d=dpi(p),b=170-(d-400)*0.12;
   b+=p.hz>=144?-5:p.hz>=120?-4:p.hz>=90?-2:0;b+=tch(p)>=360?-3:0;b+=p.ram<=3?3:p.ram>=12?-1:0;b+=p.t<=1?3:0;
   if(isTab(p))b+=10;if(p.os=="iOS"){if(/mini/.test(p.n))b+=3;if(/Plus|Max/.test(p.n))b-=2}return b}
 function cap(n){return Math.max(60,Math.min(200,Math.round(n)))}
-function vals(p,pf){pf=norm(p,pf);var st=STY[pf]||[0,0,0,0,0],i=pi(pf),g=base(p)+PF(p)[pf]+hs(p,"g")%7-3+adj,j=function(k){return hs(p,k+pf)%5-2};return[["Geral",cap(g)],["Ponto vermelho",cap(g-19+j("a")+st[0])],["Mira 2x",cap(g-9+j("b")+st[1])],["Mira 4x",cap(g-19+j("c")+st[2])],["Mira AWM",cap(g-14+j("d")+st[3])],["Olhadinha",cap(g-10+j("e")+st[4])],["Botão de atirar",((i==0?50:i==1?40:32)+(pf=="Capa"?-2:0)+hs(p,"f")%5-2)+"%"]]}
+var LAD={Refinado:16,Individual:15,Rush:14,Capa:15,Baixa:16,"Média":15,Alta:14};
+function vals(p,pf){pf=norm(p,pf);var st=STY[pf]||[0,0,0,0,0],i=pi(pf),sp=LAD[pf]||15,g=base(p)+PF(p)[pf]+hs(p,"g")%7-3+adj,j=function(k){return hs(p,k+pf)%5-2};return[["Geral",cap(g)],["Ponto vermelho",cap(g-sp+j("a")+st[0])],["Mira 2x",cap(g-2*sp+j("b")+st[1])],["Mira 4x",cap(g-3*sp+j("c")+st[2])],["Mira AWM",cap(g-4*sp+j("d")+st[3])],["Olhadinha",cap(g-10+j("e")+st[4])],["Botão de atirar",((i==0?50:i==1?40:32)+(pf=="Capa"?-2:0)+hs(p,"f")%5-2)+"%"]]}
 function sysTips(p,pf){pf=norm(p,pf);var i=pi(pf),l=[];
   if(p.os=="iOS"){var t3=/^iPhone (6s|7|7 Plus|8|8 Plus|X|XS|XS Max)$/.test(p.n);
     l.push(t3?"Sensibilidade do 3D Touch: "+["leve","média","firme"][i]:"Duração do Haptic Touch: "+["padrão","rápida","rápida"][i]);
@@ -370,12 +518,63 @@ function sysCfg00(p,pf){pf=norm(p,pf);var i=pi(pf);
     var ix=({Refinado:0,Individual:1,Capa:2,Rush:3})[pf],ad=Math.max(-6,Math.min(8,Math.round((460-dpi(p))/25)))+(p.hz>=120?-2:0);
     var R=[52,62,68,76][ix]+ad,T=[50,60,66,74][ix]+ad,C=[70,82,90,100][ix]+ad;
     return[t3?["Sensibilidade do 3D Touch","Acessibilidade › Toque › 3D e Haptic Touch",["1 · Leve","2 · Média","2 · Média","3 · Firme"][ix]]:["Duração do Haptic Touch","Acessibilidade › Toque › 3D e Haptic Touch",["Padrão","Rápida","Rápida","Rápida"][ix]],["Velocidade do rastreamento","Acessibilidade › Toque › AssistiveTouch",Math.min(95,R)+"%"],["Tolerância do movimento","Acessibilidade › Toque › AssistiveTouch",Math.min(95,T)+"%"],["Ciclos","Acessibilidade › Toque › AssistiveTouch",[3,4,5,6][ix]],["Duração ao pressionar","Acessibilidade › Toque › AssistiveTouch",["0,35 s","0,28 s","0,22 s","0,15 s"][ix]],["Velocidade do cursor móvel","Acessibilidade › Toque › AssistiveTouch",Math.min(100,C)+"%"]]}
-  return[["Velocidade do ponteiro","Sistema › Idiomas e entrada",[60,75,90][i]+"%"],["Atraso de toque e retenção","Acessibilidade",["Médio","Curto","Curto"][i]],["Escala de animação","Opções do desenvolvedor",["1x","0,5x","0,5x"][i]],["Taxa de atualização","Tela",p.hz>=90?"Máxima ("+p.hz+" Hz)":"60 Hz"],["Limite de processos em segundo plano","Opções do desenvolvedor",["Padrão","No máx. 4","No máx. 2"][i]],["Modo jogo","Bateria e desempenho","Desempenho"],["DPI do sistema (referência)","Opções do desenvolvedor › Tamanho mínimo","Padrão (~"+snapD(dpi(p))+" dpi), não altere"]]}
+  return[["Taxa de atualização","Tela",p.hz>=90?"Máxima ("+p.hz+" Hz)":"60 Hz"],["Escala de animação","Opções do desenvolvedor › Desenho (as 3 escalas)",["1x","0,5x","0,5x"][i]],["Atraso de toque e retenção","Acessibilidade › Interação e destreza",["Médio","Curto","Curto"][i]],["Limite de processos em segundo plano","Opções do desenvolvedor › Apps",["Padrão","No máx. 4","No máx. 2"][i]],["Modo jogo","Bateria e desempenho","Desempenho"],["Mostrar toques (para testar)","Opções do desenvolvedor › Entrada","Ligue só para testar"],["Velocidade do ponteiro","Opcional · vale para mouse/touchpad",[60,75,90][i]+"%"],["Menor largura / DPI (avançado)","Opções do desenvolvedor › Desenho","Padrão (~"+snapD(dpi(p))+" dpi), só mexa se quiser"]]}
 function gfx(p){var t=p.t,hz=p.hz;return[t<=1?"Suave":t==2?"Padrão":t==3?"Padrão ou Avançado":"Avançado",t<=1?"Padrão":t==2?"Alto":(hz>=120&&t>=4)?"Máximo":"Ultra"]}
-function sysCfg0(p,pf){pf=norm(p,pf);var b=sysCfg00(p,pf),g=gfx(p),v=vals(p,pf)[0][1],x=[["Gráficos no Free Fire","Free Fire › Configurações › Gráficos",g[0]],["Taxa de quadros no Free Fire","Free Fire › Configurações › Gráficos",g[1]]];
-  if(p.os=="iOS"){b=[["Sensibilidade (escala 0 a 120)","Ajustes do iPhone",Math.round(v*0.6)]].concat(b);x.push(["Modo de pouca energia","Ajustes › Bateria","Desligado"]);if(p.hz>=120)x.push(["Limitar taxa de quadros","Ajustes › Acessibilidade › Movimento","Desligado"])}
-  else{x.push(["Otimização de bateria do Free Fire","Configurações › Apps › Free Fire › Bateria","Sem restrições"]);x.push(["Sensibilidade ao toque","Configurações › Tela (se houver)","Ativada"]);x.push(["Não perturbe","Configurações › Notificações","Ativado durante a partida"])}
-  return b.concat(x)}
+var GORD=["Jogo no Free Fire","Modo de jogo e painel","Desempenho do sistema","Toque e tela","Conexão e notificações","Acessibilidade (opcional)","Avançado (opcional)"];
+var GRP={};
+[["Jogo no Free Fire","Sensibilidade (escala 0 a 120)|Gráficos no Free Fire|Taxa de quadros no Free Fire"],
+ ["Modo de jogo e painel","Modo Jogo (iOS 18 ou mais)|Modo de jogo do Android (Android 12 ou mais)|Painel de jogos do fabricante|Game Booster: otimização do jogo|Game Booster: ajustes por jogo (FPS e resolução)|Game Booster: proteção de toque|Notificações durante o jogo|Game Turbo: desempenho|Game Turbo: sensibilidade ao toque|Game Turbo: toque contínuo e borda|Game Turbo: prevenção de toque acidental|Game Turbo: lista de memória|Foco no jogo: Painel gamer|Foco no jogo: chamadas, notificações e gestos|Foco no jogo: tela e dados móveis"],
+ ["Desempenho do sistema","Modo de pouca energia|Limitar taxa de quadros|Atualização em 2º plano|Reiniciar antes de jogar|Espaço livre|Temperatura e carregamento|Taxa de atualização|Escala de animação|Limite de processos em segundo plano|Otimização de bateria do Free Fire|Modo economia de bateria"],
+ ["Toque e tela","Sensibilidade do 3D Touch|Duração do Haptic Touch|Adaptações de toque|Zoom da tela|Bloqueio automático|Acesso Guiado (opcional)|Atraso de toque e retenção|Mostrar toques (para testar)|Sensibilidade ao toque (se existir)|Gestos do sistema|Brilho automático|Tempo de tela ligada"],
+ ["Conexão e notificações","Foco / Não perturbe|Não perturbe|Wi-Fi e sinal|Assistente de Wi-Fi|Bluetooth|Dados móveis|Atualizações automáticas"],
+ ["Acessibilidade (opcional)","Velocidade do rastreamento|Tolerância do movimento|Ciclos|Duração ao pressionar|Velocidade do cursor móvel|Reduzir movimento (opcional)"],
+ ["Avançado (opcional)","Velocidade do ponteiro|Menor largura / DPI (avançado)|Forçar renderização GPU (opcional)"]].forEach(function(g){g[1].split("|").forEach(function(n){GRP[n]=g[0]})});
+function grpOf(n){return GRP[n]||"Desempenho do sistema"}
+function sortG(a){return a.map(function(r,i){return[r,i]}).sort(function(x,y){return GORD.indexOf(grpOf(x[0][0]))-GORD.indexOf(grpOf(y[0][0]))||x[1]-y[1]}).map(function(z){return z[0]})}
+function gameRows(p,i){var b=p.b;
+  if(b=="Samsung")return[["Game Booster: otimização do jogo","Gaming Hub › ⋮ › Game Booster › Otimização de jogos","Desempenho"],["Game Booster: ajustes por jogo (FPS e resolução)","Gaming Hub › ⋮ › Game Booster › Personalizações para jogos individuais","Configure só o Free Fire"],["Game Booster: proteção de toque","Game Booster","Ative se tocar sem querer nas bordas"],["Notificações durante o jogo","Configurações › Modos e Rotinas › Jogo (One UI 7)","Não incomodar ligado"]];
+  if(/Xiaomi|Redmi|POCO/.test(b))return[["Game Turbo: desempenho","App Game Turbo (ou Central de segurança)","Resposta ao toque e WLAN otimizadas"],["Game Turbo: sensibilidade ao toque","Game Turbo › configurações avançadas do jogo (por jogo)",["Padrão","Padrão","Um pouco acima do padrão"][i]],["Game Turbo: toque contínuo e borda","Game Turbo › configurações avançadas do jogo","Padrão; ajuste se tocar sem querer"],["Game Turbo: prevenção de toque acidental","Game Turbo","Ligada"],["Game Turbo: lista de memória","Game Turbo","Adicione apps que não pode perder"]];
+  if(b=="Motorola")return[["Foco no jogo: Painel gamer","App Jogos › Painel gamer (ícone ou deslize a partir da borda)","Ativado"],["Foco no jogo: chamadas, notificações e gestos","Painel gamer","Bloquear notificações e gestos do sistema"],["Foco no jogo: tela e dados móveis","Painel gamer / app Jogos","Taxa de atualização alta e brilho fixo"]];
+  return[["Painel de jogos do fabricante","Procure o app ou atalho de jogos do seu aparelho","Modo Desempenho + Não perturbe"]]}
+function sysCfg0(p,pf){pf=norm(p,pf);var i=pi(pf),b=sysCfg00(p,pf),g=gfx(p),v=vals(p,pf)[0][1],x=[["Gráficos no Free Fire","Free Fire › Configurações › Gráficos",g[0]],["Taxa de quadros no Free Fire","Free Fire › Configurações › Gráficos",g[1]]];
+  if(p.os=="iOS"){
+    b=[["Sensibilidade (escala 0 a 120)","Ajustes do iPhone",Math.round(v*0.6)]].concat(b);
+    x.push(["Modo Jogo (iOS 18 ou mais)","Central de Controle › Game Overlay › Controles › Modo Jogo","Ligado (automático em tela cheia)"]);
+    x.push(["Modo de pouca energia","Ajustes › Bateria","Desligado"]);
+    if(p.hz>=120)x.push(["Limitar taxa de quadros","Ajustes › Acessibilidade › Movimento","Desligado"]);
+    x.push(["Atualização em 2º plano","Ajustes › Geral › Atualização em 2º plano","Desligada ou só nos apps essenciais"]);
+    x.push(["Reiniciar antes de jogar","Botão lateral › Desligar","Antes de sessões longas"]);
+    x.push(["Espaço livre","Ajustes › Geral › Armazenamento do iPhone","Mantenha alguns GB livres"]);
+    x.push(["Temperatura e carregamento","Cabo e capa","Evite jogar carregando e com capa grossa"]);
+    x.push(["Adaptações de toque","Acessibilidade › Toque › Adaptações de toque","Desativado"]);
+    x.push(["Zoom da tela","Ajustes › Tela e Brilho › Zoom da tela","Padrão (se mudar, refaça o teste da sensi)"]);
+    x.push(["Bloqueio automático","Ajustes › Tela e Brilho › Bloqueio automático","Nunca durante a sessão"]);
+    x.push(["Acesso Guiado (opcional)","Ajustes › Acessibilidade › Acesso Guiado","Bloqueia áreas que você toca sem querer"]);
+    x.push(["Foco / Não perturbe","Ajustes › Foco","Ligado durante a partida"]);
+    x.push(["Wi-Fi e sinal","Ajustes › Wi-Fi","Perto do roteador, 5 GHz se tiver"]);
+    x.push(["Assistente de Wi-Fi","Ajustes › Celular › Assistente de Wi-Fi","Desligado, para não trocar de rede na partida"]);
+    x.push(["Bluetooth","Ajustes › Bluetooth","Desligado se não usa fone ou controle"]);
+    x.push(["Reduzir movimento (opcional)","Ajustes › Acessibilidade › Movimento","Opcional"])}
+  else{
+    b=b.filter(function(r){return r[0]!="Modo jogo"});
+    x.push(["Modo de jogo do Android (Android 12 ou mais)","Game Dashboard / modo jogo do fabricante","Desempenho"]);
+    x=x.concat(gameRows(p,i));
+    x.push(["Otimização de bateria do Free Fire","Configurações › Apps › Free Fire › Bateria","Sem restrições"]);
+    x.push(["Modo economia de bateria","Configurações › Bateria","Desligado"]);
+    x.push(["Reiniciar antes de jogar","Botão liga/desliga","Antes de sessões longas"]);
+    x.push(["Espaço livre","Configurações › Armazenamento","Mantenha alguns GB livres"]);
+    x.push(["Temperatura e carregamento","Cabo e capa","Evite jogar carregando e com capa grossa"]);
+    x.push(["Sensibilidade ao toque (se existir)","Configurações › Tela","Ativada; use se usar película"]);
+    x.push(["Gestos do sistema","Configurações › Sistema › Navegação do sistema","Botões, se o gesto de voltar atrapalhar"]);
+    x.push(["Brilho automático","Configurações › Tela","Desligado (brilho fixo)"]);
+    x.push(["Tempo de tela ligada","Configurações › Tela › Tempo limite","Longo durante a partida"]);
+    x.push(["Não perturbe","Configurações › Notificações","Ativado durante a partida"]);
+    x.push(["Wi-Fi e sinal","Configurações › Wi-Fi","Perto do roteador, 5 GHz se tiver"]);
+    x.push(["Dados móveis","Configurações › Rede e internet","Só se o Wi-Fi estiver ruim"]);
+    x.push(["Bluetooth","Configurações › Bluetooth","Desligado se não usa fone ou controle"]);
+    x.push(["Atualizações automáticas","Play Store › Configurações › Preferências de rede","Pausar durante a partida"]);
+    x.push(["Forçar renderização GPU (opcional)","Opções do desenvolvedor › Renderização acelerada por hardware","Opcional; o efeito varia"])}
+  return sortG(b.concat(x))}
 function devPath(p){var b=p.b;
   if(b=="Samsung")return"Configurações › Sobre o telefone › Informações do software › toque 7 vezes em Número da versão";
   if(/Xiaomi|Redmi|POCO/.test(b))return"Configurações › Sobre o telefone › toque 7 vezes em Versão do MIUI (ou do HyperOS)";
@@ -384,25 +583,42 @@ function devPath(p){var b=p.b;
   if(/Huawei|Honor/.test(b))return"Configurações › Sobre o telefone › toque 7 vezes em Número da compilação";
   return"Configurações › Sobre o telefone › toque 7 vezes em Número da versão"}
 function ptrPath(p){return p.b=="Samsung"?"Configurações › Gerenciamento geral › Mouse e touchpad (ou Idioma e entrada) › Velocidade do ponteiro":"Configurações › Sistema (ou Configurações adicionais) › Idiomas e entrada › Velocidade do ponteiro"}
+function gameStep(p,C){var b=p.b;
+  if(b=="Samsung")return"Abra o <b>Gaming Hub</b> › toque nos três pontos › <b>Game Booster</b> › <b>Otimização de jogos</b> e escolha <b>Desempenho</b>. Em <b>Personalizações para jogos individuais</b>, selecione o Free Fire e defina FPS e resolução. O Game Booster também tem <b>proteção de toque</b>: ative se você toca nas bordas sem querer. As opções variam com o modelo e a versão do One UI.";
+  if(/Xiaomi|Redmi|POCO/.test(b))return"Abra o app <b>Game Turbo</b> (ou ative em Central de segurança) e adicione o Free Fire. Ligue a otimização de <b>resposta ao toque</b> e de <b>WLAN</b>, e ative a <b>prevenção de toque acidental</b>. Nas <b>configurações avançadas do jogo</b> existem sensibilidade ao toque, sensibilidade de toque contínuo e faixa de supressão de borda: comece no padrão e mude um item por vez. Adicione apps importantes na <b>lista de memória</b>.";
+  if(b=="Motorola")return"Use o <b>Foco no jogo</b> da Motorola: abra o app <b>Jogos</b>, entre no Free Fire e abra o <b>Painel gamer</b> (pelo ícone ou deslizando a partir da borda). Nele você bloqueia chamadas e notificações, desativa gestos do sistema que atrapalham os controles, fixa o brilho e ajusta a taxa de atualização. O Painel também evita que o jogo use dados móveis quando há Wi-Fi.";
+  return"No Android 12 ou mais, o jogo pode ter modo <b>Desempenho</b> (menor atraso, gasta mais bateria) no <b>Game Dashboard</b> (Pixel) ou no painel de jogos do fabricante. Procure o app ou atalho de jogos do seu aparelho e escolha Desempenho para o Free Fire. O nome muda conforme a marca."}
 function stepsFill(){var u=$("steps");if(!u||!cur)return;u.innerHTML="";var p=cur,pf=norm(p,prof),V=vals(p,pf),C={},L=[];sysCfg(p,pf).forEach(function(r){C[r[0]]=r[2]});
   var vs=V.map(function(v){return v[0]+" "+v[1]}).join(" · ");
   if(p.os=="iOS"){
-    L.push("Abra <b>Ajustes › Acessibilidade › Toque › AssistiveTouch</b> e ative. Isso libera os ajustes de velocidade.");
-    L.push("Em AssistiveTouch ajuste: velocidade do rastreamento <b>"+C["Velocidade do rastreamento"]+"</b>, tolerância do movimento <b>"+C["Tolerância do movimento"]+"</b>, ciclos <b>"+C["Ciclos"]+"</b>, duração ao pressionar <b>"+C["Duração ao pressionar"]+"</b> e velocidade do cursor móvel <b>"+C["Velocidade do cursor móvel"]+"</b>.");
+    L.push("<b>Preparar o iPhone:</b> atualize o iOS, reinicie o aparelho, feche os apps em segundo plano e deixe alguns GB livres em Ajustes › Geral › Armazenamento do iPhone. Evite jogar carregando e com capa grossa, para o aparelho não esquentar.");
+    L.push("<b>Bateria e taxa de quadros:</b> desligue o <b>Modo de pouca energia</b> em Ajustes › Bateria. Com ele ligado, a tela pode ficar limitada a 60 Hz."+(p.hz>=120?" Em Ajustes › Acessibilidade › Movimento deixe <b>Limitar taxa de quadros</b> desligado para manter os 120 Hz.":""));
+    L.push("<b>Tela:</b> em Ajustes › Tela e Brilho coloque o <b>Bloqueio automático</b> em Nunca durante a sessão e deixe o <b>Zoom da tela</b> no padrão. Se você mudar o Zoom, o tamanho dos elementos muda, então refaça o teste da sensi.");
+    L.push("<b>Toque:</b> confira em <b>Ajustes › Acessibilidade › Toque › Adaptações de toque</b> que está <b>desativado</b>. Duração de retenção e Ignorar repetição fazem o toque esperar ou ignorar toques, o que atrapalha o jogo.");
+    L.push("<b>Acesso Guiado (opcional):</b> em Ajustes › Acessibilidade › Acesso Guiado, ative e crie uma senha. Dentro do jogo, clique três vezes no botão lateral, circule áreas da tela que você toca sem querer para elas ignorarem o toque e toque em Iniciar. Não cubra os botões do HUD.");
+    L.push("<b>Foco:</b> ative o <b>Não perturbe</b> (Ajustes › Foco) para a partida não ser interrompida.");
+    L.push("<b>Conexão:</b> fique perto do roteador (5 GHz se tiver), desligue o <b>Assistente de Wi-Fi</b> (Ajustes › Celular, no fim da tela) para não trocar de rede no meio da partida e desligue o Bluetooth se não usar fone ou controle. Em Ajustes › Geral › <b>Atualização em 2º plano</b> deixe desligada ou só nos apps essenciais.");
+    L.push("<b>Modo Jogo</b> (iOS 18 ou mais): ele liga sozinho quando o jogo está em tela cheia e dá prioridade de CPU e GPU ao jogo. Para conferir, abra a Central de Controle dentro do jogo › Game Overlay › Controles › Modo Jogo.");
     L.push("Em <b>Acessibilidade › Toque › 3D e Haptic Touch</b> use: <b>"+(C["Sensibilidade do 3D Touch"]||C["Duração do Haptic Touch"])+"</b>.");
-    L.push("Na escala de 0 a 120 dos Ajustes do iPhone, use <b>"+C["Sensibilidade (escala 0 a 120)"]+"</b> (equivale ao Geral "+V[0][1]+" do jogo, que vai de 0 a 200).");
-    L.push("Desligue o <b>Modo de pouca energia</b> em Ajustes › Bateria"+(p.hz>=120?" e deixe <b>Limitar taxa de quadros</b> desligado em Acessibilidade › Movimento":"")+".");
-    L.push("Feche os apps em segundo plano e reinicie o iPhone antes de jogar.")}
+    L.push("<b>Opcional</b> (ajustes de ponteiro, efeito no toque da tela não confirmado). Em <b>Acessibilidade › Toque › AssistiveTouch</b>: velocidade do rastreamento <b>"+C["Velocidade do rastreamento"]+"</b>, tolerância do movimento <b>"+C["Tolerância do movimento"]+"</b>, ciclos <b>"+C["Ciclos"]+"</b>, duração ao pressionar <b>"+C["Duração ao pressionar"]+"</b> e velocidade do cursor móvel <b>"+C["Velocidade do cursor móvel"]+"</b>.");
+    L.push("<b>Se o iPhone estiver lento:</b> um truque citado pelo Tom's Guide para limpar a RAM é, com o aparelho desbloqueado e o AssistiveTouch ligado, apertar volume +, volume − e segurar o botão lateral; no menu de desligar, use o AssistiveTouch para segurar o botão Início e digitar a senha. Sem garantia de ganho.");
+    L.push("Referência na escala de 0 a 120 dos Ajustes do iPhone: <b>"+C["Sensibilidade (escala 0 a 120)"]+"</b> (equivale ao Geral "+V[0][1]+" do jogo, que vai de 0 a 200).")}
   else{
+    L.push("<b>Preparar o aparelho:</b> reinicie, feche os apps em segundo plano e deixe alguns GB livres em Configurações › Armazenamento. Evite jogar carregando e com capa grossa, para o aparelho não esquentar.");
     L.push("Ative as Opções do desenvolvedor: <b>"+devPath(p)+"</b>.");
-    L.push("Abra <b>"+ptrPath(p)+"</b> e deixe em <b>"+C["Velocidade do ponteiro"]+"</b>.");
-    L.push("Em <b>Opções do desenvolvedor</b>, ponha as três escalas de animação (janela, transição e duração) em <b>"+C["Escala de animação"]+"</b>.");
-    L.push("Em Tela, escolha taxa de atualização <b>"+C["Taxa de atualização"]+"</b>. Se houver Sensibilidade ao toque, deixe <b>ativada</b>.");
-    L.push("Em Bateria, ative o <b>Modo jogo/Desempenho</b> e deixe o Free Fire <b>sem restrições</b>. Limite de processos em segundo plano: <b>"+C["Limite de processos em segundo plano"]+"</b>.");
-    L.push("Confira (sem mudar) o DPI do sistema em Opções do desenvolvedor › Tamanho mínimo: <b>"+C["DPI do sistema (referência)"]+"</b>. Mexer nisso desconfigura a interface.")}
+    L.push("Em <b>Opções do desenvolvedor › Desenho</b>, ponha as três escalas de animação (janela, transição e duração do animador) em <b>"+C["Escala de animação"]+"</b>. Em 0,5x a interface roda as animações na metade do tempo.");
+    L.push("Em Tela, escolha taxa de atualização <b>"+C["Taxa de atualização"]+"</b>. Se houver Sensibilidade ao toque, deixe <b>ativada</b> (útil com película). Em Acessibilidade › Atraso de toque e retenção use <b>"+C["Atraso de toque e retenção"]+"</b>.");
+    L.push(gameStep(p,C));
+    L.push("<b>Gestos e brilho:</b> se o gesto de voltar da borda atrapalha, use navegação por botões em Configurações › Sistema › Navegação do sistema. Desligue o brilho automático e deixe o tempo de tela ligada longo durante a partida.");
+    L.push("<b>Bateria e avisos:</b> desligue o modo economia de bateria, ative o <b>Não perturbe</b> e deixe o Free Fire <b>sem restrições de bateria</b> (Configurações › Apps › Free Fire › Bateria). Limite de processos em segundo plano: <b>"+C["Limite de processos em segundo plano"]+"</b> (Opções do desenvolvedor › Apps). Uma fonte sugere ainda a opção \"Sem processos em 2º plano\" para reduzir lag, mas ela pode fechar apps que você precisa.");
+    L.push("<b>Conexão:</b> fique perto do roteador (5 GHz se tiver), use dados móveis só se o Wi-Fi estiver ruim, desligue o Bluetooth se não usar fone ou controle e pause as atualizações automáticas da Play Store durante a partida.");
+    L.push("Para testar, ligue <b>Mostrar toques</b> em Opções do desenvolvedor › Entrada e veja onde o dedo é registrado. Desligue depois.");
+    L.push("<b>Opcional:</b> em Opções do desenvolvedor › Renderização acelerada por hardware existe <b>Forçar renderização GPU</b>. Uma fonte diz que otimiza gráficos 2D, mas o efeito varia de aparelho para aparelho; teste e desfaça se piorar.");
+    L.push("<b>Opcional:</b> em <b>"+ptrPath(p)+"</b> use <b>"+C["Velocidade do ponteiro"]+"</b>. Esse ajuste vale para mouse e touchpad; o efeito no toque da tela não é confirmado.");
+    L.push("<b>Avançado e opcional:</b> em Opções do desenvolvedor › Desenho › <b>Menor largura</b> (ou Tamanho mínimo) o padrão deste aparelho é <b>~"+snapD(dpi(p))+" dpi</b>. Se quiser testar, anote o valor original e mude em passos pequenos; menor largura = elementos maiores. Depois refaça o teste da sensi.")}
   L.push("Abra o Free Fire › engrenagem › <b>Sensibilidade</b> e digite: <b>"+vs+"</b>.");
   L.push("Em Gráficos use <b>"+C["Gráficos no Free Fire"]+"</b> com taxa de quadros <b>"+C["Taxa de quadros no Free Fire"]+"</b>.");
-  L.push("Entre na Ilha de Treinamento, teste o perfil <b>"+pf+"</b> e ajuste de 2 a 5 pontos: mira tremendo, diminua; mira lenta, aumente.");
+  L.push("Teste no <b>Simulador de arraste</b> desta ficha para sentir o perfil <b>"+pf+"</b>, depois entre na Ilha de Treinamento e ajuste de 2 a 5 pontos: mira tremendo, diminua; mira lenta, aumente.");
   L.forEach(function(t){var li=document.createElement("li");li.innerHTML=t;u.appendChild(li)})}
 var $=function(i){return document.getElementById(i)};
 var PAGE=36,lim=36,KEY="s32-favs",favs=[],brand="Todas",osf=/iPhone|iPad/.test(navigator.userAgent)?"iOS":/Android/.test(navigator.userAgent)?"Android":"Todos",onlyFav=false,cur=null,prof="Média",sortM="Padrão",adj=0;
@@ -429,12 +645,12 @@ function render(){var q=$("q").value.trim().toLowerCase(),g=$("grid");g.innerHTM
   $("count").textContent=(n>lim?"Mostrando "+lim+" de "+n+" aparelhos":n+(n==1?" aparelho":" aparelhos"));$("sbN").textContent=n+(n==1?" aparelho":" aparelhos");
   if(!n){var d=document.createElement("div");d.className="empty";d.textContent=onlyFav?"Nenhum favorito ainda. Toque no coração de um aparelho para salvar.":"Nenhum aparelho encontrado. Tente outra marca ou pergunte à assistente.";g.appendChild(d)}}
 function toggleFav(p){var i=favs.indexOf(key(p));if(i<0)favs.push(key(p));else favs.splice(i,1);save();render();if(cur)$("dfav").setAttribute("aria-pressed",favs.indexOf(key(cur))>=0)}
-function openP(p){cur=p;prof=defP(p);adj=0;$("adj").value=0;$("adjV").textContent="0";$("p3d").innerHTML="";$("p3d").appendChild(phoneEl(p,true));ry=0;rx=0;fl=false;$("db").textContent=p.b;$("dt").textContent=p.n;
+function openP(p){cur=p;prof=defP(p);adj=0;SIM.yaw=0;SIM.pitch=2;SIM.sc=0;$("adj").value=0;$("adjV").textContent="0";$("p3d").innerHTML="";$("p3d").appendChild(phoneEl(p,true));ry=0;rx=0;fl=false;$("db").textContent=p.b;$("dt").textContent=p.n;
   $("spec").textContent=p.os+" · "+TIER[p.t]+" · "+p.ram+" GB de RAM · "+p.hz+" Hz · ~"+dpi(p)+" ppi · toque ~"+tch(p)+" Hz · "+resol(p);
-  $("dfav").setAttribute("aria-pressed",favs.indexOf(key(p))>=0);tabs();show();$("dlg").showModal()}
+  $("dfav").setAttribute("aria-pressed",favs.indexOf(key(p))>=0);tabs();show();$("dlg").showModal();requestAnimationFrame(simSize)}
 function tabs(){var e=$("tabs");e.innerHTML="";Object.keys(PF(cur)).forEach(function(k){var b=document.createElement("button");b.textContent=k;b.setAttribute("role","tab");b.setAttribute("aria-selected",k==prof);b.onclick=function(){prof=k;tabs();show()};e.appendChild(b)})}
-function show(){drawCode();facs();stepsFill();var v=$("vals");v.innerHTML="";vals(cur,prof).forEach(function(x){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=x[0];b.textContent=x[1];d.appendChild(a);d.appendChild(b);v.appendChild(d)});
-  var cg=$("cfg");cg.innerHTML="";$("ct").textContent="Configurações do "+(cur.os=="iOS"?"iOS":"Android");sysCfg(cur,prof).forEach(function(r){var d=document.createElement("div");d.className="cr";var l=document.createElement("div"),a=document.createElement("span"),s=document.createElement("small"),b=document.createElement("b");a.textContent=r[0];s.textContent=r[1];b.textContent=r[2];l.appendChild(a);l.appendChild(s);d.appendChild(l);d.appendChild(b);cg.appendChild(d)});var u=$("sys");u.innerHTML="";sysTips(cur,prof).forEach(function(t){var li=document.createElement("li");li.textContent=t;u.appendChild(li)})}
+function show(){drawCode();facs();stepsFill();simSync();var v=$("vals");v.innerHTML="";vals(cur,prof).forEach(function(x){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");a.textContent=x[0];b.textContent=x[1];d.appendChild(a);d.appendChild(b);v.appendChild(d)});
+  var cg=$("cfg");cg.innerHTML="";$("ct").textContent="Configurações do "+(cur.os=="iOS"?"iOS":"Android");var lastG="";sysCfg(cur,prof).forEach(function(r){var gg=grpOf(r[0]);if(gg!=lastG){lastG=gg;var hh=document.createElement("div");hh.className="cg";hh.textContent=gg;cg.appendChild(hh)}var d=document.createElement("div");d.className="cr";var l=document.createElement("div"),a=document.createElement("span"),s=document.createElement("small"),b=document.createElement("b");a.textContent=r[0];s.textContent=r[1];b.textContent=r[2];l.appendChild(a);l.appendChild(s);d.appendChild(l);d.appendChild(b);cg.appendChild(d)});var u=$("sys");u.innerHTML="";sysTips(cur,prof).forEach(function(t){var li=document.createElement("li");li.textContent=t;u.appendChild(li)})}
 $("copy").onclick=function(){var t=cur.n+" ("+prof+")\n"+vals(cur,prof).map(function(v){return v[0]+": "+v[1]}).join("\n");
   var ok=function(){$("copy").textContent="Copiado";setTimeout(function(){$("copy").textContent="Copiar configuração"},1500)},no=function(){$("copy").textContent="Não foi possível copiar"};
   try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}};
@@ -528,7 +744,7 @@ function drawCode(){var e=$("code");if(!e||!cur)return;e.innerHTML="";
   ln([["k",'  "mira"'],["p",": {"]]);V.forEach(function(r,i){ln([["k",'    "'+r[0]+'"'],["p",": "],val(r[1]),["p",i<V.length-1?",":""]])});ln([["p","  },"]]);
   ln([["k",'  "'+(cur.os=="iOS"?"ios":"android")+'"'],["p",": {"]]);S.forEach(function(r,i){ln([["k",'    "'+r[0]+'"'],["p",": "],val(String(r[2])),["p",i<S.length-1?",":""]])});ln([["p","  }"]]);ln([["p","}"]])}
 $("dcode").onclick=function(){var on=$("dcode").getAttribute("aria-pressed")!="true";$("dcode").setAttribute("aria-pressed",on);$("code").hidden=!on;$("vals").hidden=on};
-document.addEventListener("keydown",function(e){if(e.key=="/"&&e.target.tagName!="INPUT"&&!document.querySelector("dialog[open]")){e.preventDefault();$("q").focus();$("q").scrollIntoView({block:"center"})}});
+document.addEventListener("keydown",function(e){if(e.key=="/"&&e.target.tagName!="INPUT"&&!document.querySelector("dialog[open]")){e.preventDefault();goTab("catalogo");$("q").focus();$("q").scrollIntoView({block:"center"})}});
 (function(){var t=$("term"),R=function(a,v){var n=34-7-a.length-String(v).length-2;return"[ ok ] "+a+" "+".".repeat(Math.max(2,n))+" "+v},L=[["pr","$ system32 --init"],["ok",R("catálogo",P.length)],["ok",R("marcas",Object.keys(D).length)],["ok",R("perfis","7")],["ok",R("assistente","online")],["pr","$ pronto. busque seu celular"]];
   function mk(c){var s=document.createElement("span");s.className=c;t.appendChild(s);t.appendChild(document.createTextNode("\n"));return s}
   if(matchMedia("(prefers-reduced-motion:reduce)").matches){L.forEach(function(l){mk(l[0]).textContent=l[1]});return}
@@ -573,6 +789,55 @@ async function send(text){text=(text||$("ci").value).trim();if(!text||busy)retur
 $("fab").onclick=openChat;$("openChat").onclick=openChat;$("cx").onclick=closeChat;
 $("cs").onclick=function(){send()};$("ci").addEventListener("keydown",function(e){if(e.key=="Enter")send()});
 
+/* simulador de arraste */
+var SC=[["Geral",80],["Ponto vermelho",70],["Mira 2x",42],["Mira 4x",24],["Mira AWM",11]];
+var SIM={yaw:0,pitch:2,sc:0,down:false,sx:0,sy:0,x:0,y:0,lx:0,ly:0,cv:null,g:null,w:0,h:0,hit:false};
+var WEN=[[1.2,.9],[-48,1],[-26,1.1],[-14,.75],[18,1.2],[34,.8],[52,.65],[72,1],[96,1],[120,.7],[150,.8],[178,1.2],[205,1.1],[232,.9],[255,.7],[283,1],[312,.9],[335,.8]],WBD=[];
+(function(){var r=7;function rnd(){r=(r*9301+49297)%233280;return r/233280}for(var a=0;a<360;a+=20)WBD.push([a+rnd()*8,5+rnd()*9,8+rnd()*6])})();
+function simVal(k){return parseFloat(vals(cur,k||prof)[SIM.sc][1])}
+function simRate(k){return(15+0.9*simVal(k))*(SC[SIM.sc][1]/80)}
+function simSize(){var c=SIM.cv;if(!c||!SIM.g)return;var r=c.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,window.devicePixelRatio||1);SIM.w=r.width;SIM.h=r.height;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);SIM.g.setTransform(d,0,0,d,0,0);simDraw()}
+function simDraw(){var g=SIM.g,W=SIM.w,H=SIM.h;if(!g||!W)return;var fov=SC[SIM.sc][1],ppd=W/fov,hy=H/2+SIM.pitch*ppd,yaw=SIM.yaw;
+  function X(a){return W/2+(((a-yaw)%360+540)%360-180)*ppd}
+  function Y(e){return hy-e*ppd}
+  var sk=g.createLinearGradient(0,0,0,Math.max(hy,1));sk.addColorStop(0,"#1b0a3a");sk.addColorStop(1,"#6a3a9a");g.fillStyle=sk;g.fillRect(0,0,W,H);
+  var gr=g.createLinearGradient(0,Math.min(hy,H),0,H);gr.addColorStop(0,"#2a1f3d");gr.addColorStop(1,"#0d0818");g.fillStyle=gr;g.fillRect(0,Math.max(hy,0),W,H);
+  g.fillStyle="#150c28";WBD.forEach(function(b){var x=X(b[0]),w=b[2]*ppd,top=Y(b[1]);if(x+w/2<0||x-w/2>W)return;g.fillRect(x-w/2,top,w,hy-top)});
+  g.fillStyle="rgba(255,255,255,.08)";for(var a=0;a<360;a+=10){var px=X(a);if(px>=0&&px<=W)g.fillRect(px-.5,Math.max(hy,0),1,H)}
+  SIM.hit=false;
+  WEN.forEach(function(e){var s=e[1],x=X(e[0]),hr=1.0*s*ppd,hyp=Y(2.6*s),fy=Y(-1.2*s),bw=2.2*s*ppd;if(x+bw<0||x-bw>W)return;
+    g.fillStyle="#3b2a55";g.fillRect(x-bw/2,hyp+hr*.9,bw,fy-hyp-hr*.9);
+    g.fillStyle="#e8c9a8";g.beginPath();g.arc(x,hyp,hr,0,6.2832);g.fill();
+    if(Math.hypot(x-W/2,hyp-H/2)<=hr+2){SIM.hit=true;g.strokeStyle="#ff3b5c";g.lineWidth=2;g.beginPath();g.arc(x,hyp,hr+4,0,6.2832);g.stroke()}});
+  g.font="10px monospace";g.textAlign="center";g.fillStyle="rgba(0,0,0,.35)";g.fillRect(0,0,W,16);g.fillStyle="#cfc2ee";
+  var st=Math.max(10,Math.round(fov/8/10)*10||10);for(var q=Math.floor((yaw-fov/2)/st)*st;q<=yaw+fov/2+st;q+=st){var tx=X(q);if(tx<0||tx>W)continue;var hd=((q%360)+360)%360;g.fillRect(tx-.5,10,1,6);g.fillText(String(hd),tx,9)}
+  g.strokeStyle="#fff";g.lineWidth=1;var cx=W/2,cy=H/2,k=SC[SIM.sc][0];
+  if(k=="Mira AWM"){var rr=H*.46;var vg=g.createRadialGradient(cx,cy,rr*.98,cx,cy,Math.max(W,H));vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(.02,"rgba(0,0,0,.9)");vg.addColorStop(1,"rgba(0,0,0,.95)");g.save();g.beginPath();g.rect(0,0,W,H);g.arc(cx,cy,rr,0,6.2832,true);g.fillStyle="rgba(0,0,0,.92)";g.fill("evenodd");g.restore();g.beginPath();g.arc(cx,cy,rr,0,6.2832);g.stroke();g.beginPath();g.moveTo(cx-rr,cy);g.lineTo(cx+rr,cy);g.moveTo(cx,cy-rr);g.lineTo(cx,cy+rr);g.stroke()}
+  else if(k=="Ponto vermelho"){g.fillStyle="#ff2a44";g.beginPath();g.arc(cx,cy,3,0,6.2832);g.fill();g.strokeStyle="rgba(255,42,68,.6)";g.beginPath();g.arc(cx,cy,10,0,6.2832);g.stroke()}
+  else{var L=k=="Geral"?7:12,gp=k=="Geral"?3:4;g.beginPath();g.moveTo(cx-gp-L,cy);g.lineTo(cx-gp,cy);g.moveTo(cx+gp,cy);g.lineTo(cx+gp+L,cy);g.moveTo(cx,cy-gp-L);g.lineTo(cx,cy-gp);g.moveTo(cx,cy+gp);g.lineTo(cx,cy+gp+L);g.stroke()}
+  if(SIM.hit){g.fillStyle="#ff3b5c";g.font="bold 11px monospace";g.textAlign="left";g.fillText("ALVO NA CABEÇA",8,H-8)}
+  if(SIM.down){g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=3;g.lineCap="round";g.beginPath();g.moveTo(SIM.sx,SIM.sy);g.lineTo(SIM.x,SIM.y);g.stroke();g.fillStyle="rgba(255,255,255,.7)";g.beginPath();g.arc(SIM.sx,SIM.sy,4,0,6.2832);g.fill();g.lineWidth=2;g.beginPath();g.arc(SIM.x,SIM.y,16,0,6.2832);g.stroke()}}
+function simMove(dx,dy){var r=simRate();SIM.yaw=((SIM.yaw+dx/(SIM.w||320)*r)%360+360)%360;SIM.pitch=Math.max(-35,Math.min(35,SIM.pitch-dy/(SIM.w||320)*r));simDraw()}
+function simInfo(){if(!cur)return;var f=SC[SIM.sc][1],r=simRate();$("simInfo").innerHTML="<b>"+SC[SIM.sc][0]+" "+simVal()+"</b> · arrastar a tela inteira gira ~<b>"+Math.round(r)+"°</b> · o cenário anda ~<b>"+(r/f).toFixed(1)+" telas</b>";
+  $("simCmp").innerHTML="Giro por arraste de tela inteira: "+Object.keys(PF(cur)).map(function(k){return k+" <b>"+Math.round(simRate(k))+"°</b>"}).join(" · ")}
+function simSync(){if(!SIM.cv)return;var b=$("simSc");b.innerHTML="";SC.forEach(function(c,i){var x=document.createElement("button");x.textContent=c[0];x.setAttribute("aria-pressed",i==SIM.sc);x.onclick=function(){SIM.sc=i;simSync()};b.appendChild(x)});simInfo();simDraw()}
+(function(){var c=$("simCv");if(!c||!c.getContext)return;SIM.cv=c;SIM.g=c.getContext("2d");
+  function pt(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  c.addEventListener("pointerdown",function(e){var p=pt(e);SIM.down=true;SIM.sx=SIM.x=SIM.lx=p[0];SIM.sy=SIM.y=SIM.ly=p[1];try{c.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();simDraw()});
+  c.addEventListener("pointermove",function(e){if(!SIM.down)return;var p=pt(e);SIM.x=p[0];SIM.y=p[1];var dx=p[0]-SIM.lx,dy=p[1]-SIM.ly;SIM.lx=p[0];SIM.ly=p[1];simMove(dx,dy)});
+  function up(){if(!SIM.down)return;SIM.down=false;simDraw()}
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  c.addEventListener("keydown",function(e){var m={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(m){e.preventDefault();simMove(m[0],m[1])}});
+  $("simReset").onclick=function(){SIM.yaw=0;SIM.pitch=2;simDraw()};
+  if(window.ResizeObserver)new ResizeObserver(simSize).observe(c);else addEventListener("resize",simSize)})();
+/* abas */
+var TABS=["catalogo","tutorial","guia","faq"];
+function goTab(n,keep){if(TABS.indexOf(n)<0)n="catalogo";[].forEach.call(document.querySelectorAll("[data-pane]"),function(e){e.hidden=e.getAttribute("data-pane")!=n});[].forEach.call(document.querySelectorAll("#tabbar [data-tab]"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")==n)});try{sessionStorage.setItem("s32-tab",n)}catch(e){}if(!keep){window.scrollTo(0,0);try{history.replaceState(null,"","#"+n)}catch(e){}}}
+[].forEach.call(document.querySelectorAll("#tabbar [data-tab]"),function(b){b.onclick=function(){goTab(b.getAttribute("data-tab"))}});
+[].forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){goTab(b.getAttribute("data-go"));setTimeout(function(){$("q").focus()},50)}});
+function tqGo(){var v=$("tq").value.trim();$("q").value=v;lim=PAGE;render();goTab("catalogo")}
+$("tqGo").onclick=tqGo;$("tq").addEventListener("keydown",function(e){if(e.key=="Enter")tqGo()});
+(function(){var h=(location.hash||"").slice(1),t=null;try{t=sessionStorage.getItem("s32-tab")}catch(e){}goTab(TABS.indexOf(h)>=0?h:(t||"catalogo"),true)})();
 /* chuva binária + neve (leve, pausa quando não está visível) */
 (function(){var c=$("fx"),x=c.getContext("2d"),W,H,cols,drops,flakes=[],hc=navigator.hardwareConcurrency,dm=navigator.deviceMemory,lite=(hc&&hc<=4)||(dm&&dm<=2);
   if(lite||matchMedia("(prefers-reduced-motion:reduce)").matches){c.style.display="none";return}
