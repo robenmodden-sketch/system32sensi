@@ -296,6 +296,36 @@ dialog[open]{animation:dop .32s cubic-bezier(.2,.8,.2,1)}
   .grid{grid-template-columns:1fr}.logo{font-size:17px}.top.sc .logo{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.show .ph{animation:none}}
+/* ===== ficha no celular ===== */
+html,body,main{overflow-x:clip}
+.intro>*{min-width:0}
+@media (max-width:700px){.intro{grid-template-columns:minmax(0,1fr)}}
+html:has(dialog[open]){overflow:hidden}
+#dlg .dbody{flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch}
+@media (max-width:700px),(max-height:600px){
+  #dlg{height:94vh;height:94dvh;max-height:94dvh}
+  #dlg .dh{padding:12px 14px 8px}
+  #dlg .dh h2{font-size:25px}
+  #dlg .dh .btn{padding:8px 16px;min-height:38px}
+  #spec{font-size:12px;line-height:1.35}
+  #dseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;overflow:visible;padding:0 14px 8px}
+  #dseg button{padding:8px 4px;font-size:14px}
+  #dlg .dbody{padding:0 12px 16px}
+  #dlg .stage{padding:8px 0;margin:8px 0 0}
+  #dlg .dbody>[data-s=sensi]:not([hidden]){display:flex;flex-direction:column}
+  #tabs,#pdesc,#vals{order:-1}
+  #tabs{flex-wrap:nowrap;margin-top:10px}
+  #tabs button{flex:1;padding:9px 4px;font-size:14px}
+  #dlg .stage .ph{width:80px}
+  #dlg .stage .ph.real{width:120px}
+  #dlg .vals{padding:12px;gap:10px}
+  #dlg .vr{grid-template-columns:96px 1fr 46px;gap:8px}
+  #dlg .vr b{font-size:25px}
+  #dlg .act{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+  #dlg .act .btn{padding:9px 16px}
+  #simCv{height:min(340px,48dvh)}
+}
+@media (max-height:500px){#dlg .dh #spec,#dlg .stage{display:none}}
 </style>
 
 </head>
